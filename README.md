@@ -6,9 +6,9 @@ Este projeto faz parte do meu aprendizado na **EBAC** e demonstra a construção
 
 No cenário atual, chatbots não são apenas interfaces de conversação; eles são fontes valiosas de dados. Porém, esses dados precisam ser processados para melhor uso e entendimento.
 
-    Dados Transacionais (OLTP): É o dado em movimento. São dados otimizados para escrita e leitura individual, geralmente em formato JSON.
+Dados Transacionais (OLTP): É o dado em movimento. São dados otimizados para escrita e leitura individual, geralmente em formato JSON.
 
-    Dados Analíticos (OLAP): É o dado organizado para análise. 
+Dados Analíticos (OLAP): É o dado organizado para análise. 
 
   ## Sistema Transacional
   
@@ -17,6 +17,9 @@ No cenário atual, chatbots não são apenas interfaces de conversação; eles s
   ## Sistema Analítico
 
 O fluxo de dados divide-se em três camadas principais:
+
+   <img width="810" height="440" alt="image" src="https://github.com/user-attachments/assets/64ab627f-d203-4ec0-87bb-c8a53986dc7e" />
+
 
 1.  **Ingestão:** As mensagens enviadas ao grupo do Telegram chegam via Webhook. Uma API Gateway recebe os dados e aciona uma função AWS Lambda. O dado bruto (JSON) é salvo no Amazon S3 (Camada Raw).
 
@@ -29,18 +32,17 @@ O fluxo de dados divide-se em três camadas principais:
    <img width="1253" height="456" alt="image" src="https://github.com/user-attachments/assets/41534743-5105-4707-aa12-e4b04bcc6678" />
    <img width="1526" height="653" alt="image" src="https://github.com/user-attachments/assets/f1a9e7fc-d8c9-4abe-9642-e690c2371180" />
 
-4.  **Apresentação (Analytics):** Utilizei o Amazon Athena para criar uma tabela particionada sobre os arquivos Parquet. Com isso, é possível realizar consultas SQL complexas para extrair insights do grupo.
+
+3.  **Apresentação (Analytics):** Utilizei o Amazon Athena para criar uma tabela particionada sobre os arquivos Parquet. Com isso, é possível realizar consultas SQL  para extrair insights do grupo.
 
    <img width="1510" height="527" alt="image" src="https://github.com/user-attachments/assets/15fdaf81-2b17-4097-9ecf-e9dfb444c01f" />
-   <img width="810" height="440" alt="image" src="https://github.com/user-attachments/assets/64ab627f-d203-4ec0-87bb-c8a53986dc7e" />
 
 
 ## Resultados e Insights
 
 Através do AWS Athena, é possível extrair métricas de engajamento dos usuários. Abaixo, um exemplo de consulta que calcula a média de comprimento das mensagens por usuário:
 
-![Resultado de Consulta no Athena](<img width="1154" height="415" alt="image" src="https://github.com/user-attachments/assets/06a9e0b1-cf6f-4aa6-9433-7b2c536cb97b" />
-) 
+     <img width="1154" height="415" alt="image" src="https://github.com/user-attachments/assets/06a9e0b1-cf6f-4aa6-9433-7b2c536cb97b" />
 
 ## Tecnologias Utilizadas
 
@@ -48,6 +50,7 @@ Através do AWS Athena, é possível extrair métricas de engajamento dos usuár
 * **Infraestrutura Cloud:** AWS (S3, Lambda, API Gateway, Athena, EventBridge)
 * **Fonte de Dados:** Telegram Bot API
 * **Formato de Armazenamento:** JSON (Raw) e Parquet (Enriched)
+
 
 
 Desenvolvido por **Manoela Santos** como projeto prático de Analista de Dados
